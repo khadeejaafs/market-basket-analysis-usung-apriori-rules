@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clock It · groceries, clocked</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🥕 <span>Clock It</span></div>
+    <nav class="tabs">
+      <button class="tab active" data-view="shop">Shop</button>
+      <button class="tab" data-view="insights">Basket insights</button>
+    </nav>
+    <input id="search" type="search" placeholder="Search groceries…" autocomplete="off">
+    <button id="cart-toggle" class="cart-btn">🛒 <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="view">
+      <div class="shop-layout">
+        <div class="catalog">
+          <div id="categories" class="chips"></div>
+          <div id="products" class="grid"></div>
+        </div>
+
+        <aside id="cart" class="cart">
+          <h2>Your basket</h2>
+          <ul id="cart-items" class="cart-items"></ul>
+          <p id="cart-empty" class="muted">Your basket is empty. Add something to get recommendations.</p>
+          <div class="cart-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+          <button id="checkout" class="primary" disabled>Checkout</button>
+
+          <div class="recs">
+            <h3>✨ Recommended for your basket</h3>
+            <p class="muted small">From association rules mined out of past shopping baskets.</p>
+            <div id="recs"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INSIGHTS VIEW -->
+    <section id="view-insights" class="view hidden">
+      <div id="stats" class="stats"></div>
+      <div class="insights-layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Top association rules</h2>
+            <select id="rule-sort">
+              <option value="lift">Sort by lift</option>
+              <option value="confidence">Sort by confidence</option>
+              <option value="support">Sort by support</option>
+            </select>
+          </div>
+          <table class="rules">
+            <thead><tr><th>If a customer buys</th><th></th><th>they also buy</th><th>Support</th><th>Confidence</th><th>Lift</th></tr></thead>
+            <tbody id="rules-body"></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>Best sellers</h2>
+          <div id="best-sellers"></div>
+          <div class="explain">
+            <h3>How to read this</h3>
+            <p><b>Support</b>: share of all baskets that contain the items.</p>
+            <p><b>Confidence</b>: of the baskets with the left side, how many also have the right side.</p>
+            <p><b>Lift</b>: how many times more often they are bought together than by chance. Above 1 means a real association.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- product modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
